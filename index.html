@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#16141f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="댕댕 월드" />
+  <meta id="pwa-ios-title" name="apple-mobile-web-app-title" content="댕댕 월드" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="manifest.json" />
+  <link id="pwa-manifest-link" rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <style>
@@ -180,7 +180,7 @@
           chkMsg: '⏳ サーバーに接続しています...'
         },
         en: {
-          title: '🐾 DaengDaeng World', sub: 'Enter your ID and password',
+          title: '🐾 DangDang World', sub: 'Enter your ID and password',
           user: 'Username', pass: 'Password', auto: 'Auto Login',
           login: 'Connect', create: '✨ Create Account',
           chk: 'Checking...', on: 'Server ON', off: 'Server OFF',
@@ -189,9 +189,26 @@
         }
       };
 
-      var lang = 'ko';
-      try { lang = localStorage.getItem('dd_lang') || 'ko'; } catch (e) {}
+      var lang = '';
+      try { lang = localStorage.getItem('dd_lang') || ''; } catch (e) {}
+      if (!lang) {
+        var navLang = String(navigator.language || '').toLowerCase();
+        if (navLang.indexOf('ja') === 0) lang = 'ja';
+        else if (navLang.indexOf('en') === 0) lang = 'en';
+        else lang = 'ko';
+      }
       if (!I[lang]) lang = 'ko';
+
+      function syncPwaLocale(l) {
+        var appTitle = (l === 'ja') ? 'ワンワンワールド' : (l === 'en') ? 'DangDang World' : '댕댕 월드';
+        var manHref = (l === 'ja') ? 'manifest-ja.json' : (l === 'en') ? 'manifest-en.json' : 'manifest.json';
+        document.title = '🐾 ' + appTitle;
+        var iosMeta = document.getElementById('pwa-ios-title');
+        if (iosMeta) iosMeta.setAttribute('content', appTitle);
+        var manLink = document.getElementById('pwa-manifest-link');
+        if (manLink && manLink.getAttribute('href') !== manHref) manLink.setAttribute('href', manHref);
+      }
+      syncPwaLocale(lang);
 
       function applyLang() {
         var d = I[lang];
@@ -205,6 +222,7 @@
         document.querySelectorAll('.lang-chip').forEach(function (b) {
           b.classList.toggle('active', b.getAttribute('data-lang') === lang);
         });
+        syncPwaLocale(lang);
         renderBadge();
       }
 
@@ -258,7 +276,7 @@
           try {
             if (data.autoLogin === null) localStorage.removeItem('dd_auto_login_v1');
             else if (typeof data.autoLogin === 'string') localStorage.setItem('dd_auto_login_v1', data.autoLogin);
-            if (typeof data.lang === 'string') localStorage.setItem('dd_lang', data.lang);
+            if (typeof data.lang === 'string') { localStorage.setItem('dd_lang', data.lang); syncPwaLocale(data.lang); }
           } catch (e) {}
         } else if (data.type === 'dd_pwa_status_req') {
           sendPwaStatusToFrame();

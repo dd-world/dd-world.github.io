@@ -1,7 +1,7 @@
 {
   "name": "댕댕 월드 (DaengDaeng World)",
   "short_name": "댕댕 월드",
-  "description": "PC·모바일 크로스플레이 2D 힐링 소셜 RPG 댕댕 월드",
+  "description": "귀여운 강아지와 함께하는 2D 힐링 소셜 RPG 댕댕 월드",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
