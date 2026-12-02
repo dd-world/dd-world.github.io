@@ -3,74 +3,79 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-  <title>🧪 댕댕 월드 테스트 서버 (DaengDaeng World TEST)</title>
+  <title>🐾 댕댕 월드 (DaengDaeng World)</title>
+  <meta name="theme-color" content="#16141f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta id="pwa-ios-title" name="apple-mobile-web-app-title" content="댕댕 월드" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link id="pwa-manifest-link" rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <style>
     * { box-sizing: border-box; }
     html, body {
-      margin: 0; padding: 0; width: 100%; height: 100%; height: 100dvh;
-      overflow: hidden; background: #131c2e;
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow: hidden; background: #16141f;
       font-family: 'Malgun Gothic', 'Hiragino Sans', 'Meiryo', monospace; color: #3b2314;
     }
     #game-frame { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: none; }
     .overlay {
-      position: fixed; inset: 0; background: rgba(12, 18, 34, 0.82);
+      position: fixed; inset: 0; background: rgba(14, 12, 24, 0.78);
       display: flex; align-items: center; justify-content: center; padding: 12px; z-index: 40;
     }
     .card {
-      background: linear-gradient(180deg, #f8fbff 0%, #e0ecff 100%);
-      border: 3px solid #1e3a8a; outline: 2px solid #60a5fa; outline-offset: -5px;
+      background: linear-gradient(180deg, #fffdf4 0%, #f8ebd0 100%);
+      border: 3px solid #3d2111; outline: 2px solid #d99b52; outline-offset: -5px;
       border-radius: 8px; padding: 18px; width: 100%; max-width: 430px;
-      box-shadow: 0 6px 0 #172554, 0 10px 24px rgba(0,0,0,0.55);
+      box-shadow: 0 6px 0 #26140a, 0 10px 24px rgba(0,0,0,0.55);
       text-align: center; display: flex; flex-direction: column; gap: 9px;
     }
     .login-topbar { display: flex; justify-content: space-between; align-items: center; gap: 6px; width: 100%; }
     .lang-quick { display: flex; gap: 5px; }
     .lang-chip {
-      border: 2px solid #1e3a8a; background: linear-gradient(180deg, #fff 0%, #dbeafe 100%);
-      color: #1e3a8a; border-radius: 5px; padding: 4px 9px; font-size: 11px; font-weight: 800;
-      cursor: pointer; box-shadow: 0 2px 0 #1e3a8a;
+      border: 2px solid #3d2111; background: linear-gradient(180deg, #fff 0%, #f3e4c8 100%);
+      color: #3d2111; border-radius: 5px; padding: 4px 9px; font-size: 11px; font-weight: 800;
+      cursor: pointer; box-shadow: 0 2px 0 #3d2111;
     }
-    .lang-chip.active { background: linear-gradient(180deg, #93c5fd 0%, #3b82f6 100%); color: #fff; }
+    .lang-chip.active { background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%); }
     .server-status-badge {
       display: inline-flex; align-items: center; gap: 6px;
-      background: #fff; border: 2px solid #1e3a8a; border-radius: 999px;
-      padding: 4px 10px; font-size: 11.5px; font-weight: 900; color: #1e3a8a;
-      box-shadow: 0 2px 0 #1e3a8a; white-space: nowrap;
+      background: linear-gradient(180deg, #fff 0%, #f3e4c8 100%);
+      border: 2px solid #3d2111; border-radius: 999px;
+      padding: 4px 10px; font-size: 11.5px; font-weight: 900; color: #3b2314;
+      box-shadow: 0 2px 0 #3d2111; white-space: nowrap;
     }
-    .srv-dot { width: 10px; height: 10px; border-radius: 50%; background: #9ca3af; border: 1.5px solid #1e3a8a; display: inline-block; }
+    .srv-dot { width: 10px; height: 10px; border-radius: 50%; background: #9ca3af; border: 1.5px solid #3d2111; display: inline-block; }
     .server-status-badge.online .srv-dot { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
     .server-status-badge.offline .srv-dot { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
     .server-status-badge.online { color: #15803d; }
     .server-status-badge.offline { color: #dc2626; }
-    .test-pill {
-      display: inline-block; align-self: center;
-      background: #2563eb; color: #fff; font-size: 11px; font-weight: 900;
-      padding: 2px 10px; border-radius: 999px; letter-spacing: 0.5px;
-    }
-    h1 { margin: 0; font-size: 23px; color: #1e3a8a; }
-    .sub { margin: 0; font-size: 13px; color: #334155; font-weight: 700; }
+    h1 { margin: 0; font-size: 24px; color: #9a3412; text-shadow: 1px 1px 0 #fde68a; }
+    .sub { margin: 0; font-size: 13px; color: #7c5234; font-weight: 700; }
     .login-form { display: flex; flex-direction: column; gap: 8px; width: 100%; }
     .login-form input[type="text"], .login-form input[type="password"] {
-      width: 100%; padding: 10px 12px; border: 2px solid #1e3a8a; border-radius: 5px;
-      font-size: 14px; outline: none; background: #fff;
+      width: 100%; padding: 10px 12px; border: 2px solid #5c3317; border-radius: 5px;
+      font-size: 14px; outline: none; background: #fffdf7;
+      box-shadow: inset 0 2px 3px rgba(61,33,17,0.12);
     }
     .auto-login-row {
       display: flex; align-items: center; gap: 7px; justify-content: flex-start;
-      font-size: 13px; font-weight: 800; color: #1e3a8a; cursor: pointer;
+      font-size: 13px; font-weight: 800; color: #5c3317; cursor: pointer;
     }
-    .auto-login-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: #2563eb; margin: 0; }
+    .auto-login-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: #ea580c; margin: 0; }
     .login-btn-row { display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px; width: 100%; }
     .btn-primary {
-      padding: 12px; border: 2px solid #1e3a8a; border-radius: 6px;
-      background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+      padding: 12px; border: 2px solid #3d2111; border-radius: 6px;
+      background: linear-gradient(180deg, #fbbf24 0%, #ea580c 100%);
       color: #fff; font-size: 16px; font-weight: 900; cursor: pointer;
-      box-shadow: 0 3px 0 #1e3a8a;
+      text-shadow: 1px 1px 0 #7c2d12; box-shadow: 0 3px 0 #3d2111;
     }
     .btn-secondary {
-      padding: 12px 8px; border: 2px solid #1e3a8a; border-radius: 6px;
-      background: linear-gradient(180deg, #fff 0%, #dbeafe 100%);
-      color: #1e3a8a; font-size: 14px; font-weight: 900; cursor: pointer;
-      box-shadow: 0 3px 0 #1e3a8a;
+      padding: 12px 8px; border: 2px solid #3d2111; border-radius: 6px;
+      background: linear-gradient(180deg, #fffdf5 0%, #f3dfb9 100%);
+      color: #5c3317; font-size: 14px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 3px 0 #3d2111;
     }
     .err { color: #dc2626; font-size: 13px; min-height: 18px; font-weight: 800; }
   </style>
@@ -81,7 +86,7 @@
       <div class="login-topbar">
         <div id="srv-badge" class="server-status-badge">
           <span class="srv-dot"></span>
-          <span id="srv-txt">테스트 서버 확인 중...</span>
+          <span id="srv-txt">서버 확인 중...</span>
         </div>
         <div class="lang-quick">
           <button type="button" class="lang-chip" data-lang="ko">🇰🇷 한국어</button>
@@ -89,10 +94,9 @@
           <button type="button" class="lang-chip" data-lang="en">🇺🇸 English</button>
         </div>
       </div>
-      <span class="test-pill">🧪 TEST SERVER</span>
-      <h1 id="t-title">🐾 댕댕 월드 (테스트)</h1>
+      <h1 id="t-title">🐾 댕댕 월드</h1>
       <div class="login-form">
-        <p id="t-sub" class="sub">집 PC에서 start_public_server.bat 실행 시 자동 연결됩니다</p>
+        <p id="t-sub" class="sub">아이디와 비밀번호를 입력하세요</p>
         <input id="off-user" type="text" placeholder="아이디" maxlength="16" />
         <input id="off-pass" type="password" placeholder="비밀번호" maxlength="20" />
         <label class="auto-login-row">
@@ -111,8 +115,15 @@
   <iframe id="game-frame" allow="fullscreen; autoplay"></iframe>
 
   <script>
-    // 기존 PC 터널용 Gist를 테스트 서버 전용으로 재활용!
-    var GIST_ID = 'c11d893682602dbc956c7b172e95ba95';
+    // 오라클 클라우드 24시간 고정 HTTPS 서버 주소 (Gist·터널 불필요!)
+    var SERVER_URL = 'https://129-225-183-142.sslip.io';
+
+    // PWA Service Worker 등록 (안드로이드 크롬 앱 설치 활성화)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
 
     (function () {
       var frame = document.getElementById('game-frame');
@@ -121,40 +132,84 @@
       var srvTxt = document.getElementById('srv-txt');
       var errEl = document.getElementById('off-err');
       var isOnline = null;
-      var activeUrl = '';
-      var apiBlockedUntil = 0;
-      var checkInFlight = false;
+      var checking = false;
+      var deferredPrompt = null;
+
+      function isStandaloneMode() {
+        return Boolean(
+          (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches)) ||
+          window.navigator.standalone === true
+        );
+      }
+      function sendPwaStatusToFrame() {
+        if (document.body) document.body.classList.toggle("dd-pwa-standalone", isStandaloneMode());
+        try {
+          if (frame && frame.contentWindow) {
+            frame.contentWindow.postMessage({
+              type: 'dd_pwa_status',
+              standalone: isStandaloneMode(),
+              canPrompt: Boolean(deferredPrompt)
+            }, '*');
+          }
+        } catch (e) {}
+      }
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        sendPwaStatusToFrame();
+      });
+      window.addEventListener('appinstalled', function () {
+        deferredPrompt = null;
+        sendPwaStatusToFrame();
+      });
 
       var I = {
         ko: {
-          title: '🐾 댕댕 월드 (테스트)', sub: 'PC 테스트 서버(start_public_server.bat) 실행 시 자동 연결됩니다',
+          title: '🐾 댕댕 월드', sub: '아이디와 비밀번호를 입력하세요',
           user: '아이디', pass: '비밀번호', auto: '자동 로그인',
           login: '접속하기', create: '✨ 계정 생성',
-          chk: '테스트 서버 확인 중...', on: '테스트 ON', off: '테스트 OFF',
-          offMsg: '🔴 현재 테스트 서버 OFF 상태입니다. 상태를 다시 확인하는 중...',
-          chkMsg: '⏳ 테스트 서버 상태를 확인하고 있습니다...'
+          chk: '서버 확인 중...', on: '서버 ON', off: '서버 OFF',
+          offMsg: '🔴 현재 서버 점검/OFF 상태입니다. 서버 상태를 다시 확인하는 중...',
+          chkMsg: '⏳ 서버에 연결하고 있습니다. 잠시만 기다려 주세요...'
         },
         ja: {
-          title: '🐾 ワンワンワールド (TEST)', sub: 'PCテストサーバー起動時に自動接続されます',
+          title: '🐾 ワンワンワールド', sub: 'IDとパスワードを入力してください',
           user: 'ID', pass: 'パスワード', auto: '自動ログイン',
           login: 'ログイン', create: '✨ アカウント作成',
-          chk: 'テスト確認中...', on: 'テスト ON', off: 'テスト OFF',
-          offMsg: '🔴 現在テストサーバーOFF状態です。再確認中...',
-          chkMsg: '⏳ テストサーバーを確認しています...'
+          chk: 'サーバー確認中...', on: 'サーバー ON', off: 'サーバー OFF',
+          offMsg: '🔴 現在サーバー点検・OFF状態です。再確認中...',
+          chkMsg: '⏳ サーバーに接続しています...'
         },
         en: {
-          title: '🐾 DaengDaeng World (TEST)', sub: 'Connects automatically when your PC test server is running',
+          title: '🐾 DangDang World', sub: 'Enter your ID and password',
           user: 'Username', pass: 'Password', auto: 'Auto Login',
           login: 'Connect', create: '✨ Create Account',
-          chk: 'Checking TEST...', on: 'TEST ON', off: 'TEST OFF',
-          offMsg: '🔴 Test server is OFF. Re-checking status...',
-          chkMsg: '⏳ Checking test server status...'
+          chk: 'Checking...', on: 'Server ON', off: 'Server OFF',
+          offMsg: '🔴 Server is currently OFF. Re-checking status...',
+          chkMsg: '⏳ Connecting to server...'
         }
       };
 
-      var lang = 'ko';
-      try { lang = localStorage.getItem('dd_lang') || 'ko'; } catch (e) {}
+      var lang = '';
+      try { lang = localStorage.getItem('dd_lang') || ''; } catch (e) {}
+      if (!lang) {
+        var navLang = String(navigator.language || '').toLowerCase();
+        if (navLang.indexOf('ja') === 0) lang = 'ja';
+        else if (navLang.indexOf('en') === 0) lang = 'en';
+        else lang = 'ko';
+      }
       if (!I[lang]) lang = 'ko';
+
+      function syncPwaLocale(l) {
+        var appTitle = (l === 'ja') ? 'ワンワンワールド' : (l === 'en') ? 'DangDang World' : '댕댕 월드';
+        var manHref = (l === 'ja') ? 'manifest-ja.json' : (l === 'en') ? 'manifest-en.json' : 'manifest.json';
+        document.title = '🐾 ' + appTitle;
+        var iosMeta = document.getElementById('pwa-ios-title');
+        if (iosMeta) iosMeta.setAttribute('content', appTitle);
+        var manLink = document.getElementById('pwa-manifest-link');
+        if (manLink && manLink.getAttribute('href') !== manHref) manLink.setAttribute('href', manHref);
+      }
+      syncPwaLocale(lang);
 
       function applyLang() {
         var d = I[lang];
@@ -168,6 +223,7 @@
         document.querySelectorAll('.lang-chip').forEach(function (b) {
           b.classList.toggle('active', b.getAttribute('data-lang') === lang);
         });
+        syncPwaLocale(lang);
         renderBadge();
       }
 
@@ -187,136 +243,109 @@
         };
       });
 
+      function openGame() {
+        isOnline = true;
+        renderBadge();
+        errEl.textContent = '';
+        frame.src = SERVER_URL;
+        frame.style.display = 'block';
+        shell.style.display = 'none';
+      }
+
       function onOfflineAction() {
         var d = I[lang];
-        if (isOnline === true && activeUrl) {
-          frame.src = activeUrl;
-          frame.style.display = 'block';
-          shell.style.display = 'none';
-          return;
-        }
+        if (isOnline === true) { openGame(); return; }
         errEl.textContent = (isOnline === false) ? d.offMsg : d.chkMsg;
-        checkLiveServer(true);
+        checkServer(true);
       }
       document.getElementById('off-login').onclick = onOfflineAction;
       document.getElementById('off-create').onclick = onOfflineAction;
 
-      // 테스트 서버 전용 저장소 키(실서버 자동 로그인과 분리)
+      // 자동 로그인 & 언어 설정 영구 저장 + PWA 설치 브리지
       window.addEventListener('message', function (ev) {
         var data = ev.data || {};
         if (data.type === 'dd_request_storage') {
           try {
             frame.contentWindow.postMessage({
               type: 'dd_storage_data',
-              autoLogin: localStorage.getItem('dd_test_auto_login_v1'),
+              autoLogin: localStorage.getItem('dd_auto_login_v1'),
               lang: localStorage.getItem('dd_lang')
             }, '*');
           } catch (e) {}
+          sendPwaStatusToFrame();
         } else if (data.type === 'dd_save_storage') {
           try {
-            if (data.autoLogin === null) localStorage.removeItem('dd_test_auto_login_v1');
-            else if (typeof data.autoLogin === 'string') localStorage.setItem('dd_test_auto_login_v1', data.autoLogin);
-            if (typeof data.lang === 'string') localStorage.setItem('dd_lang', data.lang);
+            if (data.autoLogin === null) localStorage.removeItem('dd_auto_login_v1');
+            else if (typeof data.autoLogin === 'string') localStorage.setItem('dd_auto_login_v1', data.autoLogin);
+            if (typeof data.lang === 'string') { localStorage.setItem('dd_lang', data.lang); syncPwaLocale(data.lang); }
           } catch (e) {}
+        } else if (data.type === 'dd_pwa_status_req') {
+          sendPwaStatusToFrame();
+        } else if (data.type === 'dd_pwa_install') {
+          if (deferredPrompt) {
+            try {
+              deferredPrompt.prompt();
+              deferredPrompt.userChoice.then(function (choice) {
+                deferredPrompt = null;
+                sendPwaStatusToFrame();
+                try {
+                  frame.contentWindow.postMessage({
+                    type: 'dd_pwa_install_result',
+                    outcome: choice && choice.outcome ? choice.outcome : 'dismissed'
+                  }, '*');
+                } catch (e) {}
+              }).catch(function () {});
+            } catch (e) {}
+          } else {
+            try {
+              frame.contentWindow.postMessage({
+                type: 'dd_pwa_install_result',
+                outcome: isStandaloneMode() ? 'standalone' : 'manual'
+              }, '*');
+            } catch (e) {}
+          }
         }
       });
 
-      function pingServerUrl(url, cb) {
+      function checkServer(force) {
+        if (frame.style.display === 'block') return;
+        if (checking && !force) return;
+        checking = true;
         var done = false;
-        var failedCount = 0;
+        var fails = 0;
         function finish(ok) {
           if (done) return;
           if (!ok) {
-            failedCount++;
-            if (failedCount < 2) return;
+            fails++;
+            if (fails < 2) return;
           }
           done = true;
+          checking = false;
           clearTimeout(timer);
-          cb(ok);
+          if (ok) openGame();
+          else { isOnline = false; renderBadge(); }
         }
         var timer = setTimeout(function () {
           if (done) return;
           done = true;
-          cb(false);
-        }, 6500);
+          checking = false;
+          isOnline = false;
+          renderBadge();
+        }, 5000);
 
         var img = new Image();
         img.onload = function () { finish(true); };
         img.onerror = function () { finish(false); };
-        img.src = url + '/assets/gold_coin.png?ping=' + Date.now();
+        img.src = SERVER_URL + '/assets/gold_coin.png?ping=' + Date.now();
 
-        fetch(url + '/api/status?t=' + Date.now(), { cache: 'no-store' })
+        fetch(SERVER_URL + '/api/status?t=' + Date.now(), { cache: 'no-store' })
           .then(function (r) { finish(Boolean(r && r.ok)); })
           .catch(function () { finish(false); });
       }
 
-      function tryConnectUrl(url) {
-        if (!url || !/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/i.test(url)) {
-          isOnline = false; activeUrl = ''; checkInFlight = false; renderBadge();
-          return;
-        }
-        pingServerUrl(url, function (ok) {
-          checkInFlight = false;
-          if (ok) {
-            isOnline = true;
-            activeUrl = url;
-            renderBadge();
-            errEl.textContent = '';
-            frame.src = url;
-            frame.style.display = 'block';
-            shell.style.display = 'none';
-          } else {
-            isOnline = false; activeUrl = ''; renderBadge();
-          }
-        });
-      }
-
-      function fetchFromRawGist(now) {
-        var owner = 'anonymous';
-        try { owner = localStorage.getItem('dd_gist_owner_' + GIST_ID) || 'anonymous'; } catch (e) {}
-        var rawUrl = 'https://gist.githubusercontent.com/' + encodeURIComponent(owner) + '/' + encodeURIComponent(GIST_ID) + '/raw/url.txt?t=' + now;
-        return fetch(rawUrl, { cache: 'no-store' })
-          .then(function (r) { if (!r.ok) throw new Error('raw ' + r.status); return r.text(); })
-          .then(function (txt) { tryConnectUrl(String(txt || '').trim()); })
-          .catch(function () { isOnline = false; activeUrl = ''; checkInFlight = false; renderBadge(); });
-      }
-
-      var lastGistFetchAt = 0;
-
-      function checkLiveServer(forceGist) {
-        if (frame.style.display === 'block') return;
-        if (checkInFlight && !forceGist) return;
-        var now = Date.now();
-        if (!forceGist && (now - lastGistFetchAt < 10000)) return;
-        checkInFlight = true;
-        lastGistFetchAt = now;
-
-        if (!forceGist && now < apiBlockedUntil) {
-          fetchFromRawGist(now);
-          return;
-        }
-        fetch('https://api.github.com/gists/' + encodeURIComponent(GIST_ID) + '?t=' + now, { cache: 'no-store' })
-          .then(function (r) {
-            if (r.status === 403 || r.status === 429) {
-              apiBlockedUntil = Date.now() + 2 * 60 * 1000;
-              throw new Error('rate_limit');
-            }
-            if (!r.ok) throw new Error('api ' + r.status);
-            return r.json();
-          })
-          .then(function (gist) {
-            if (gist && gist.owner && gist.owner.login) {
-              try { localStorage.setItem('dd_gist_owner_' + GIST_ID, gist.owner.login); } catch (e) {}
-            }
-            var file = gist && gist.files && gist.files['url.txt'];
-            tryConnectUrl(file && file.content ? file.content.trim() : '');
-          })
-          .catch(function () { fetchFromRawGist(now); });
-      }
-
       applyLang();
-      checkLiveServer(true);
-      setInterval(function () { checkLiveServer(false); }, 5000);
+      checkServer(true);
+      setInterval(function () { checkServer(false); }, 5000);
     })();
   </script>
 </body>
