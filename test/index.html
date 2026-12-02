@@ -116,12 +116,13 @@
 
   <script>
     // 오라클 클라우드 24시간 고정 HTTPS 서버 주소 (Gist·터널 불필요!)
-    var SERVER_URL = 'https://129-225-183-142.sslip.io';
+    var _tp = (new URLSearchParams(location.search).get('port') || '3000').replace(/[^0-9]/g, '') || '3000';
+var SERVER_URL = 'http://127.0.0.1:' + _tp;
 
     // PWA Service Worker 등록 (안드로이드 크롬 앱 설치 활성화)
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('./sw.js').catch(function () {});
+        Promise.resolve().catch(function () {});
       });
     }
 
