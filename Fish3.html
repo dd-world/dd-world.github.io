@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>🦪 심해 인어의 진주(+19%) · 생새우 vs 황금새우 확률 비교</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif; background:#0f172a; color:#f1f5f9; padding:14px; }
+  .wrap { max-width:960px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+  .card { background:#1e293b; border:1.5px solid #334155; border-radius:16px; padding:14px; }
+  h1 { margin:0 0 6px; font-size:18px; color:#fde047; }
+  h2 { margin:0 0 10px; font-size:15px; color:#e2e8f0; }
+  .sub { font-size:12px; color:#94a3b8; line-height:1.5; }
+  .audit { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px; }
+  @media (max-width:620px) { .audit { grid-template-columns:1fr; } }
+  .a-box { border-radius:12px; padding:11px 12px; font-size:12.5px; line-height:1.5; }
+  .a-ok { background:rgba(22,163,74,0.16); border:1.5px solid #22c55e; }
+  .a-bug { background:rgba(220,38,38,0.18); border:1.5px solid #ef4444; }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; }
+  .btn-row { display:flex; gap:6px; flex-wrap:wrap; }
+  button { border:1.5px solid #475569; background:#0f172a; color:#e2e8f0; border-radius:10px; padding:8px 12px; font-size:12.5px; font-weight:800; cursor:pointer; }
+  button.active { background:#7c3aed; border-color:#c4b5fd; color:#fff; }
+  button:disabled { opacity:.42; cursor:not-allowed; }
+  .slider-box { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:#fde047; }
+  .cmp4 { display:grid; grid-template-columns:repeat(auto-fit, minmax(185px, 1fr)); gap:8px; }
+  .c4 { background:#0f172a; border:1.5px solid #334155; border-radius:12px; padding:10px; font-size:12px; line-height:1.55; }
+  .c4.hi { border-color:#22c55e; }
+  .c4 b { color:#fde047; }
+  .grade-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(135px, 1fr)); gap:8px; }
+  .g-card { background:#0f172a; border:1.5px solid #334155; border-radius:12px; padding:10px; text-align:center; }
+  .g-name { font-size:12px; font-weight:900; margin-bottom:4px; }
+  .g-vals { font-size:13px; font-weight:800; color:#fff; }
+  .g-diff { font-size:11.5px; font-weight:800; margin-top:3px; }
+  .up { color:#4ade80; }
+  .dn { color:#f87171; }
+  .same { color:#94a3b8; }
+  .ev-bar { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-around; background:#0f172a; border-radius:12px; padding:10px 14px; margin-top:10px; font-size:13px; }
+  .ev-bar b { color:#fde047; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th, td { padding:8px 6px; border-bottom:1px solid #334155; text-align:right; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align:left; }
+  th { color:#94a3b8; font-size:11.5px; position:sticky; top:0; background:#1e293b; }
+  .pill { display:inline-block; padding:2px 7px; border-radius:999px; font-size:11px; font-weight:800; color:#fff; }
+  .tbl-wrap { max-height:400px; overflow:auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>🦪 심해 인어의 진주 (+19%) · 🦐 생새우 vs ✨ 황금새우 확률 비교</h1>
+    <div class="sub">실제 서버 코드(<code>src/wsEngine.js:rollFish</code> & <code>src/gameData.js</code>) 기준 계산입니다.</div>
+    <div class="audit">
+      <div class="a-box a-ok">
+        <b>🏞️ 강 낚시터: ✅ 실제 반영됨 (진짜!)</b><br/>
+        <b>생새우(×1.0)</b>와 <b>황금새우(×1.6)</b> 모두 진주(<code>×1.19</code>)가 곱연산으로 정상 적용됩니다!
+      </div>
+      <div class="a-box a-bug">
+        <b>🌌 심해 낚시터: 🚨 현재 코드 미반영 버그 (황금새우 전용)</b><br/>
+        심해는 생새우 사용 불가(황금새우 전용)이며, 현재 서버 코드가 고정 확률만 써서 진주 <code>+19%</code>가 미적용 상태입니다.
+      </div>
+    </div>
+  </div>
+
+  <div class="card controls">
+    <div class="btn-row" id="zone-btns">
+      <button data-z="river" class="active">🏞️ 강 (45종)</button>
+      <button data-z="deep">🌌 심해 (44종)</button>
+    </div>
+    <div class="btn-row" id="bait-btns">
+      <button data-b="normal" class="active">🦐 생새우 (×1.0)</button>
+      <button data-b="golden">✨ 황금새우 (×1.6)</button>
+    </div>
+    <div class="btn-row" id="perf-btns">
+      <button data-p="0" class="active">🎣 일반 성공</button>
+      <button data-p="1">🌈 무지개 (×2)</button>
+    </div>
+    <div class="slider-box">
+      진주: <input id="pearl-sl" type="range" min="15" max="25" value="19"/> <span id="pearl-v">+19%</span>
+    </div>
+  </div>
+
+  <div class="card" id="cmp4-card">
+    <h2>🏞️ 강 낚시터 4조합 한눈에 비교 (생새우 vs 황금새우 × 진주 미착용/착용)</h2>
+    <div class="cmp4" id="cmp4-grid"></div>
+  </div>
+
+  <div class="card">
+    <h2 id="sum-title">등급별 확률 비교</h2>
+    <div class="grade-grid" id="grade-grid"></div>
+    <div class="ev-bar" id="ev-bar"></div>
+  </div>
+
+  <div class="card">
+    <h2>물고기별 상세 확률 비교</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>물고기</th>
+            <th>등급</th>
+            <th>판매가</th>
+            <th id="th-base">미착용</th>
+            <th id="th-eq">진주 착용 (+19%)</th>
+            <th>변화</th>
+          </tr>
+        </thead>
+        <tbody id="fish-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const RIVER = [{"key":"fish_anchovy","name":"은빛 멸치","grade":"일반","price":90,"weight":153.4786,"icon":"🐟"},{"key":"fish_crucian","name":"통통 붕어","grade":"일반","price":90,"weight":139.526,"icon":"🐟"},{"key":"fish_mackerel","name":"싱싱 고등어","grade":"일반","price":90,"weight":111.6208,"icon":"🐟"},{"key":"fish_carp","name":"호수 잉어","grade":"일반","price":90,"weight":90.6919,"icon":"🐠"},{"key":"fish_salmon","name":"노르웨이 연어","grade":"고급","price":420,"weight":24.5248,"icon":"🐟"},{"key":"fish_snapper","name":"붉은 참돔","grade":"고급","price":650,"weight":17.1669,"icon":"🐠"},{"key":"fish_octopus","name":"대왕 문어","grade":"고급","price":1050,"weight":12.2621,"icon":"🐙"},{"key":"fish_tuna","name":"황다랑어","grade":"희귀","price":7350,"weight":2.4381,"icon":"🐟"},{"key":"fish_koigold","name":"황금 비단잉어","grade":"희귀","price":15540,"weight":1.3408,"icon":"✨"},{"key":"fish_whale","name":"무지개 아기고래","grade":"신화","price":231000,"weight":0.1613,"icon":"🐋"},{"key":"fish_rainbow_trout","name":"무지개 송어","grade":"희귀","price":6510,"weight":2.743,"icon":"🌈"},{"key":"fish_golden_carp","name":"황금 잉어","grade":"전설","price":30240,"weight":0.7951,"icon":"✨"},{"key":"fish_black_arowana","name":"블랙 아로와나","grade":"전설","price":38640,"weight":0.6506,"icon":"🖤"},{"key":"fish_pearl_seahorse","name":"진주 해마","grade":"희귀","price":7350,"weight":2.4381,"icon":"🐚"},{"key":"fish_moon_jelly","name":"달빛 해파리","grade":"희귀","price":8400,"weight":2.1943,"icon":"🪼"},{"key":"fish_crystal_ray","name":"수정 가오리","grade":"영웅","price":20580,"weight":1.0863,"icon":"💎"},{"key":"fish_coral_butterfly","name":"산호 나비고기","grade":"고급","price":500,"weight":21.2297,"icon":"🐠"},{"key":"fish_abyss_dragon","name":"심해 용왕어","grade":"신화","price":252000,"weight":0.1411,"icon":"🐉"},{"key":"fish_platinum_sturgeon","name":"백금 철갑상어","grade":"전설","price":52500,"weight":0.5061,"icon":"🦈"},{"key":"fish_star_sunfish","name":"별빛 개복치","grade":"신화","price":399000,"weight":0.1008,"icon":"🌟"},{"key":"fish_guppy_red","name":"빨간 구피","grade":"고급","price":590,"weight":18.3931,"icon":"🐠"},{"key":"fish_guppy_blue","name":"파란 구피","grade":"고급","price":650,"weight":17.1669,"icon":"🐠"},{"key":"fish_guppy_rainbow","name":"무지개 구피","grade":"희귀","price":9240,"weight":2.0723,"icon":"🌈"},{"key":"fish_platy_red","name":"빨간 플래티","grade":"고급","price":670,"weight":16.6765,"icon":"🐠"},{"key":"fish_platy_blue","name":"파란 플래티","grade":"고급","price":710,"weight":15.9407,"icon":"🐠"},{"key":"fish_platy_black","name":"블랙 플래티","grade":"희귀","price":7980,"weight":2.3162,"icon":"🖤"},{"key":"fish_platy_rainbow","name":"무지개 플래티","grade":"영웅","price":23520,"weight":0.9699,"icon":"🌈"},{"key":"fish_arowana_silver","name":"실버 아로와나","grade":"희귀","price":9660,"weight":1.9504,"icon":"🐟"},{"key":"fish_arowana_red","name":"레드 아로와나","grade":"영웅","price":27720,"weight":0.8536,"icon":"🐉"},{"key":"fish_arowana_gold","name":"황금 아로와나","grade":"전설","price":52500,"weight":0.5061,"icon":"✨"},{"key":"fish_betta_galaxy","name":"갤럭시 베타","grade":"영웅","price":24780,"weight":0.9312,"icon":"🌌"},{"key":"fish_discus_blue","name":"블루 다이아 디스커스","grade":"전설","price":48300,"weight":0.5421,"icon":"💎"},{"key":"fish_minnow","name":"피라미","grade":"일반","price":130,"weight":62.6984,"icon":"🐟"},{"key":"fish_loach","name":"미꾸라지","grade":"일반","price":140,"weight":59.5635,"icon":"🐟"},{"key":"fish_dace","name":"황어","grade":"일반","price":160,"weight":53.2937,"icon":"🐟"},{"key":"fish_catfish","name":"메기","grade":"일반","price":200,"weight":43.8889,"icon":"🐟"},{"key":"fish_sweetfish","name":"은어","grade":"일반","price":210,"weight":40.754,"icon":"🐟"},{"key":"fish_bass","name":"배스","grade":"일반","price":270,"weight":34.4841,"icon":"🐟"},{"key":"fish_baby_whale","name":"아기고래","grade":"희귀","price":7140,"weight":2.5067,"icon":"🐳"},{"key":"fish_clownfish","name":"흰동가리","grade":"고급","price":630,"weight":17.6411,"icon":"🐠"},{"key":"fish_goldfish","name":"통통 금붕어","grade":"고급","price":570,"weight":18.9982,"icon":"🐠"},{"key":"fish_discus_gold","name":"황금 디스커스","grade":"영웅","price":26460,"weight":0.8864,"icon":"🐠"},{"key":"fish_rainbow_sturgeon","name":"무지개 철갑상어","grade":"영웅","price":28560,"weight":0.8273,"icon":"🦈"},{"key":"fish_star_seahorse","name":"별빛 해마","grade":"영웅","price":24360,"weight":0.9455,"icon":"🐚"},{"key":"fish_humanface","name":"인면어","grade":"신화","price":420000,"weight":0.0968,"icon":"✨"}];
+const DEEP = [{"key":"fish_deep_eel","name":"푸른 심해 뱀장어","grade":"고급","price":620,"weight":14,"icon":"🐍"},{"key":"fish_deep_vampire","name":"흡혈 오징어","grade":"고급","price":640,"weight":13,"icon":"🦑"},{"key":"fish_deep_lantern","name":"심해 초롱아귀","grade":"고급","price":680,"weight":12,"icon":"🏮"},{"key":"fish_deep_jelly","name":"심해 발광 해파리","grade":"고급","price":720,"weight":11,"icon":"🪼"},{"key":"fish_ds_blobfish","name":"심해 블롭피쉬","grade":"고급","price":760,"weight":10,"icon":"🐡"},{"key":"fish_ds_barreleye","name":"투명머리 데메니기스","grade":"고급","price":800,"weight":9.5,"icon":"🐟"},{"key":"fish_ds_nautilus","name":"고대 앵무조개","grade":"고급","price":840,"weight":9,"icon":"🐚"},{"key":"fish_ds_isopod","name":"대왕 심해 등각류","grade":"고급","price":880,"weight":8,"icon":"🪲"},{"key":"fish_ds_combjelly","name":"무지개 빗해파리","grade":"고급","price":920,"weight":7,"icon":"🪼"},{"key":"fish_ds_sunfish","name":"심해 은빛 개복치","grade":"고급","price":960,"weight":6.5,"icon":"🐟"},{"key":"fish_deep_ghostshark","name":"은빛 유령상어","grade":"희귀","price":5200,"weight":14,"icon":"🦈"},{"key":"fish_deep_dumbo","name":"덤보 문어","grade":"희귀","price":6000,"weight":13,"icon":"🐙"},{"key":"fish_deep_oarfish","name":"심해 산갈치","grade":"희귀","price":7000,"weight":12,"icon":"🐉"},{"key":"fish_ds_viperfish","name":"심해 독사고기","grade":"희귀","price":8000,"weight":11,"icon":"🐟"},{"key":"fish_ds_fangtooth","name":"거대 송곳니고기","grade":"희귀","price":9000,"weight":10,"icon":"🐟"},{"key":"fish_ds_seapig","name":"심해 바다돼지","grade":"희귀","price":10000,"weight":9.5,"icon":"🫧"},{"key":"fish_ds_gulper","name":"펠리컨 장어","grade":"희귀","price":11200,"weight":9,"icon":"🐍"},{"key":"fish_ds_frilledshark","name":"주름상어","grade":"희귀","price":12400,"weight":8,"icon":"🦈"},{"key":"fish_ds_goblinshark","name":"고블린 상어","grade":"희귀","price":13600,"weight":7,"icon":"🦈"},{"key":"fish_ds_yeticrab","name":"심해 털게 (예티크랩)","grade":"희귀","price":14800,"weight":6.5,"icon":"🦀"},{"key":"fish_deep_seadragon","name":"푸른 심해 해룡","grade":"영웅","price":24000,"weight":15,"icon":"🌊"},{"key":"fish_ds_clione","name":"유빙의 천사 클리오네","grade":"영웅","price":27200,"weight":14,"icon":"🧚"},{"key":"fish_ds_mossmonster","name":"심해 이끼 괴어","grade":"영웅","price":30400,"weight":13,"icon":"🌿"},{"key":"fish_ds_abyssangler","name":"심연 대왕 아귀","grade":"영웅","price":34000,"weight":12,"icon":"🏮"},{"key":"fish_ds_coelacanth","name":"황금 실러캔스","grade":"영웅","price":37600,"weight":11,"icon":"✨"},{"key":"fish_ds_ghostmanta","name":"유령 만타가오리","grade":"영웅","price":41200,"weight":10,"icon":"🌊"},{"key":"fish_ds_bonefish","name":"해골 심해어","grade":"영웅","price":44800,"weight":9.5,"icon":"💀"},{"key":"fish_ds_electricray","name":"심해 뇌전 가오리","grade":"영웅","price":48400,"weight":8.5,"icon":"⚡"},{"key":"fish_ds_voidmoray","name":"공허의 심해 곰치","grade":"영웅","price":52000,"weight":7,"icon":"🐍"},{"key":"fish_deep_palacekoi","name":"황금 용왕 비단잉어","grade":"전설","price":90000,"weight":15,"icon":"👑"},{"key":"fish_ds_kraken","name":"심연의 크라켄","grade":"전설","price":104000,"weight":14,"icon":"🐙"},{"key":"fish_ds_megalodon","name":"심해 메갈로돈","grade":"전설","price":120000,"weight":13,"icon":"🦈"},{"key":"fish_ds_coralmermaid","name":"저주받은 산호 인어","grade":"전설","price":136000,"weight":12,"icon":"🪸"},{"key":"fish_ds_crystalwhale","name":"수정 심해고래","grade":"전설","price":152000,"weight":11,"icon":"🐋"},{"key":"fish_ds_hydraeel","name":"쌍두 심해 히드라 장어","grade":"전설","price":168000,"weight":10,"icon":"🐉"},{"key":"fish_ds_armoredturtle","name":"심연 흑요석 거북","grade":"전설","price":184000,"weight":9.5,"icon":"🐢"},{"key":"fish_ds_nebulaoctopus","name":"은하수 심해 문어","grade":"전설","price":202000,"weight":8.5,"icon":"🌌"},{"key":"fish_ds_bloodshark","name":"홍련 심연상어","grade":"전설","price":220000,"weight":7,"icon":"🦈"},{"key":"fish_ds_abyssqueen","name":"심연의 여왕 인어","grade":"신화","price":520000,"weight":23,"icon":"👑"},{"key":"fish_ds_poseidonwhale","name":"태초의 성광 고래","grade":"신화","price":640000,"weight":20,"icon":"🐋"},{"key":"fish_ds_charybdis","name":"심해 소용돌이 카리브디스","grade":"신화","price":770000,"weight":18,"icon":"🌀"},{"key":"fish_ds_celestialjelly","name":"천상 심해 대왕해파리","grade":"신화","price":900000,"weight":15,"icon":"✨"},{"key":"fish_deep_leviathan","name":"전설의 심해 리바이어던","grade":"신화","price":1040000,"weight":13,"icon":"💎"},{"key":"fish_ds_dragonking","name":"용궁의 황금 청룡","grade":"신화","price":1200000,"weight":11,"icon":"🐉"}];
+const GRADE_ORDER = ['일반','고급','희귀','영웅','전설','신화'];
+const GRADE_COLOR = { '일반':'#64748b', '고급':'#2563eb', '희귀':'#9333ea', '영웅':'#db2777', '전설':'#d97706', '신화':'#dc2626' };
+const RARE_SET = new Set(['희귀','영웅','전설','신화']);
+
+let zone = 'river', bait = 'normal', perfect = false, pearlPct = 19;
+
+function calcRiverDist(mult) {
+  const ws = RIVER.map(f => RARE_SET.has(f.grade) ? f.weight * mult : f.weight);
+  const tot = ws.reduce((a, b) => a + b, 0);
+  return RIVER.map((f, i) => (ws[i] / tot) * 100);
+}
+
+function summarizeDist(list, probs) {
+  let rare = 0, ev = 0;
+  list.forEach((f, i) => {
+    if (RARE_SET.has(f.grade)) rare += probs[i];
+    ev += (probs[i] / 100) * f.price;
+  });
+  return { rare, ev: Math.round(ev) };
+}
+
+function calcDeepDist(isPerf, boostPct) {
+  const base = isPerf
+    ? { '고급': 88.0, '희귀': 8.0, '영웅': 3.0, '전설': 0.9, '신화': 0.1 }
+    : { '고급': 92.0, '희귀': 5.5, '영웅': 1.9, '전설': 0.55, '신화': 0.05 };
+  const mult = 1 + boostPct / 100;
+  let rareSum = 0;
+  const gProb = {};
+  for (const g of ['희귀','영웅','전설','신화']) { gProb[g] = base[g] * mult; rareSum += gProb[g]; }
+  gProb['고급'] = Math.max(0, 100 - rareSum);
+  const byG = {};
+  DEEP.forEach(f => { byG[f.grade] = (byG[f.grade] || 0) + (f.weight || 1); });
+  return DEEP.map(f => (gProb[f.grade] || 0) * ((f.weight || 1) / (byG[f.grade] || 1)));
+}
+
+function render() {
+  const normalBtn = document.querySelector('#bait-btns button[data-b="normal"]');
+  const goldenBtn = document.querySelector('#bait-btns button[data-b="golden"]');
+  if (zone === 'deep') {
+    bait = 'golden';
+    normalBtn.disabled = true;
+    normalBtn.classList.remove('active');
+    goldenBtn.classList.add('active');
+    document.getElementById('cmp4-card').style.display = 'none';
+  } else {
+    normalBtn.disabled = false;
+    document.getElementById('cmp4-card').style.display = 'block';
+    const pm = perfect ? 2.0 : 1.0;
+    const pMul = 1 + pearlPct / 100;
+    const combos = [
+      { lbl: '🦐 생새우 (미착용)', m: pm * 1.0, hi: false },
+      { lbl: '🦐 생새우 + 🦪 진주(+' + pearlPct + '%)', m: pm * 1.0 * pMul, hi: false },
+      { lbl: '✨ 황금새우 (미착용)', m: pm * 1.6, hi: false },
+      { lbl: '✨ 황금새우 + 🦪 진주(+' + pearlPct + '%)', m: pm * 1.6 * pMul, hi: true },
+    ];
+    document.getElementById('cmp4-grid').innerHTML = combos.map(c => {
+      const s = summarizeDist(RIVER, calcRiverDist(c.m));
+      return '<div class="c4' + (c.hi ? ' hi' : '') + '">'
+        + '<div style="font-weight:900;color:#fff;margin-bottom:4px;">' + c.lbl + '</div>'
+        + '배율: <b>×' + c.m.toFixed(3) + '</b><br/>'
+        + '희귀~신화 합계: <b>' + s.rare.toFixed(2) + '%</b><br/>'
+        + '1회 기대수익: <b>' + s.ev.toLocaleString() + 'G</b>'
+        + '</div>';
+    }).join('');
+  }
+
+  const list = zone === 'river' ? RIVER : DEEP;
+  const baitMult = bait === 'golden' ? 1.6 : 1.0;
+  const baitLbl = bait === 'golden' ? '황금새우' : '생새우';
+  const baseMult = (perfect ? 2.0 : 1.0) * baitMult;
+  const eqMult = baseMult * (1 + pearlPct / 100);
+
+  let pBase, pEq;
+  if (zone === 'river') {
+    pBase = calcRiverDist(baseMult);
+    pEq = calcRiverDist(eqMult);
+    document.getElementById('sum-title').textContent = '🏞️ 강 낚시터 · ' + baitLbl + ' (미착용 vs 진주 +' + pearlPct + '% 착용)';
+    document.getElementById('th-base').textContent = '미착용 (' + baitLbl + ')';
+    document.getElementById('th-eq').textContent = '진주 착용 (+' + pearlPct + '%)';
+  } else {
+    pBase = calcDeepDist(perfect, 0);
+    pEq = calcDeepDist(perfect, pearlPct);
+    document.getElementById('sum-title').textContent = '🌌 심해 낚시터 · 황금새우 전용 (현재 버그 0% vs 패치 수정 시 +' + pearlPct + '%)';
+    document.getElementById('th-base').textContent = '현재 서버 (미반영)';
+    document.getElementById('th-eq').textContent = '패치 수정 시 (+' + pearlPct + '%)';
+  }
+
+  const gBase = {}, gEq = {};
+  let evBase = 0, evEq = 0;
+  list.forEach((f, i) => {
+    gBase[f.grade] = (gBase[f.grade] || 0) + pBase[i];
+    gEq[f.grade] = (gEq[f.grade] || 0) + pEq[i];
+    evBase += (pBase[i] / 100) * f.price;
+    evEq += (pEq[i] / 100) * f.price;
+  });
+
+  document.getElementById('grade-grid').innerHTML = GRADE_ORDER.filter(g => (gBase[g] || 0) > 0).map(g => {
+    const b = gBase[g] || 0, e = gEq[g] || 0, d = e - b;
+    const rel = b > 0 ? ((e / b - 1) * 100) : 0;
+    const cls = d > 0.0001 ? 'up' : (d < -0.0001 ? 'dn' : 'same');
+    const sign = d > 0 ? '+' : '';
+    return '<div class="g-card">'
+      + '<div class="g-name"><span class="pill" style="background:' + GRADE_COLOR[g] + '">' + g + '</span></div>'
+      + '<div class="g-vals">' + b.toFixed(2) + '% → ' + e.toFixed(2) + '%</div>'
+      + '<div class="g-diff ' + cls + '">' + sign + d.toFixed(2) + '%p (' + sign + rel.toFixed(1) + '%)</div>'
+      + '</div>';
+  }).join('');
+
+  const rareBase = ['희귀','영웅','전설','신화'].reduce((s, g) => s + (gBase[g] || 0), 0);
+  const rareEq = ['희귀','영웅','전설','신화'].reduce((s, g) => s + (gEq[g] || 0), 0);
+  document.getElementById('ev-bar').innerHTML =
+    '<div>🌟 희귀 이상 합계: <b>' + rareBase.toFixed(2) + '% → ' + rareEq.toFixed(2) + '%</b> (<span class="up">+' + (rareEq - rareBase).toFixed(2) + '%p</span>)</div>'
+    + '<div>💰 1회 기대 수익: <b>' + Math.round(evBase).toLocaleString() + 'G → ' + Math.round(evEq).toLocaleString() + 'G</b> (<span class="up">+' + ((evEq / Math.max(1, evBase) - 1) * 100).toFixed(1) + '%</span>)</div>';
+
+  const gRank = { '신화': 5, '전설': 4, '영웅': 3, '희귀': 2, '고급': 1, '일반': 0 };
+  const idxs = list.map((_, i) => i).sort((a, b) => (gRank[list[b].grade] - gRank[list[a].grade]) || (list[b].price - list[a].price));
+  document.getElementById('fish-tbody').innerHTML = idxs.map(i => {
+    const f = list[i], b = pBase[i], e = pEq[i], d = e - b;
+    const rel = b > 0 ? ((e / b - 1) * 100) : 0;
+    const cls = d > 0.0001 ? 'up' : (d < -0.0001 ? 'dn' : 'same');
+    const sign = d > 0 ? '+' : '';
+    return '<tr>'
+      + '<td>' + f.icon + ' ' + f.name + '</td>'
+      + '<td><span class="pill" style="background:' + GRADE_COLOR[f.grade] + '">' + f.grade + '</span></td>'
+      + '<td>' + f.price.toLocaleString() + 'G</td>'
+      + '<td>' + b.toFixed(3) + '%</td>'
+      + '<td><b>' + e.toFixed(3) + '%</b></td>'
+      + '<td class="' + cls + '">' + sign + rel.toFixed(1) + '%</td>'
+      + '</tr>';
+  }).join('');
+}
+
+document.querySelectorAll('#zone-btns button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#zone-btns button').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active');
+    zone = btn.dataset.z;
+    render();
+  };
+});
+document.querySelectorAll('#bait-btns button').forEach(btn => {
+  btn.onclick = () => {
+    if (btn.disabled) return;
+    document.querySelectorAll('#bait-btns button').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active');
+    bait = btn.dataset.b;
+    render();
+  };
+});
+document.querySelectorAll('#perf-btns button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('#perf-btns button').forEach(x => x.classList.remove('active'));
+    btn.classList.add('active');
+    perfect = btn.dataset.p === '1';
+    render();
+  };
+});
+document.getElementById('pearl-sl').oninput = (e) => {
+  pearlPct = Number(e.target.value);
+  document.getElementById('pearl-v').textContent = '+' + pearlPct + '%';
+  render();
+};
+
+render();
+</script>
+</body>
+</html>
